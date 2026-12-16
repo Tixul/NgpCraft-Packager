@@ -1,20 +1,21 @@
 {
   "repository": "https://github.com/Tixul/Ngpcraft_emulator",
-  "commit": "b2f8318b817dff486bf78c18c997459c36e0940c",
-  "abi": 18,
+  "commit": "d7c662e802028a93a646f44a547ece64ef79efe4",
+  "abi": 20,
   "sha256": {
-    "core/include/ngpc_core.h": "99792c926fa971edf97cecc3a96d79f36b2cf41c14258eefccd5433d25e37c86",
+    "core/include/ngpc_core.h": "e992cf25e2830466f8bfacb5c9d97a9c43864e7ad37e58253fd9ca1382ddf5bc",
     "core/src/apu.cpp": "2c9123b0f3d67393ec075b3f7eab7829f2bdcdac0df4a67f26a9ff16edef09d4",
     "core/src/apu.hpp": "3c19db368db05e4deb6b62c8fa3ae433f58c8ae45f8d959b93ef2361ae505e3d",
-    "core/src/core.cpp": "8c43e91cf7c5ec6fae14d4dca474588299fd732b7ac653af9f52db69be10bfaa",
-    "core/src/execute.cpp": "b403ca392b3b878cdf9d84955499df3cc0f24c611e8bbb937d097f667ec383a0",
-    "core/src/machine.hpp": "da4be8611d73048aeaaf9c45864ff92debc50281035649dc65a4497df454114b",
-    "core/src/memory.cpp": "4b2c4c6f377577f8c238522b74af932e13cd367d12cfa315a406f5a87fd27124",
-    "core/src/mem_family.cpp": "d4682107a76695ad72c7c4f4144e989a374266ddd63f9bbe049178ff29970012",
-    "core/src/reg_family.cpp": "29f9a333512b98a4d215f7331be3774e504772e1aa48428f96068044854a1f1e",
-    "core/src/render.cpp": "4c01074453dd83338dd2d89c0e4427fa55b00b80f44404ed72f15a69e5786842",
-    "core/src/z80.cpp": "9bb95c3765a2a564d2f740476cd64c0251006c2080873078b556de84e8f76e51",
-    "core/src/z80.hpp": "589a5372a10664fa730eaf87923dd97f95a796db568cdc54018068d53383ed2e",
-    "firmware/bios_hle.bin": "4bb8a915c456bc4efb869eb607669d91af15849e02b4014b2c43317752a41dd9"
-  }
+    "core/src/core.cpp": "259db1e060c09227270d793a7d2967b7b6aae136b6460d7e80ad81f1906d3fd2",
+    "core/src/execute.cpp": "eafabc703a9be7460f7b60f7f5184390228548ea576ed61946688a60a82cbab9",
+    "core/src/machine.hpp": "471b754c1a733ac4ed8290cacb9aeaaab806914d0ac206209deb5aa9988f40cb",
+    "core/src/memory.cpp": "e7aacc73378722c21fccb45ffcb827e36b0684d77b423b878e8bab4ac3bf0a5b",
+    "core/src/mem_family.cpp": "a51a8ff2439477466dfaf96f7fdec09130b640126ac91679eb96b9231baf6322",
+    "core/src/reg_family.cpp": "42071340629e8895f93f28bfd30d1dafcbd030f96e29aa1c5fe669f318011cc6",
+    "core/src/render.cpp": "e80c2728f7012aea1786737a1bd3aaf9e058678fff721e3d0af38ba01e29ba80",
+    "core/src/z80.cpp": "42be4d8fd8297c83c6bbf7baf244b0070893ad63a116c4bc14843c9288554e2b",
+    "core/src/z80.hpp": "10aa56f73afc9af77a2ce04bcd65320696959fe8a34057d03fa7dc5134d13d5c",
+    "firmware/bios_hle.bin": "106903da4fbbbb974ef5cfce0355c51dbc36cc8f91a0443af212479d16ea4a20"
+  },
+  "note": "core synced from the working tree 2026-12-16 (silicon DIVS overflow, fast hand-off system page, I/O register readback, RAS.V one line ahead, as measured on console), after commit above"
 }

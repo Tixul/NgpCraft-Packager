@@ -12,7 +12,7 @@ int wmain() {
         // Synthetic cartridge data only; this test does not execute copyrighted ROMs.
         std::vector<uint8_t> rom(0x400000,0xff);
         NativeCore source; source.load(rom);
-        check(ngpc_abi_version()==18,"unexpected core ABI");
+        check(ngpc_abi_version()==20,"unexpected core ABI");
         ngpc_set_flash_size(source.handle(),0,0x200000);
         ngpc_set_flash_size(source.handle(),1,0x200000);
         uint8_t a=0x42,b=0x73;
