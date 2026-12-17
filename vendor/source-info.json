@@ -3,19 +3,19 @@
   "commit": "d7c662e802028a93a646f44a547ece64ef79efe4",
   "abi": 20,
   "sha256": {
-    "core/include/ngpc_core.h": "e992cf25e2830466f8bfacb5c9d97a9c43864e7ad37e58253fd9ca1382ddf5bc",
-    "core/src/apu.cpp": "2c9123b0f3d67393ec075b3f7eab7829f2bdcdac0df4a67f26a9ff16edef09d4",
-    "core/src/apu.hpp": "3c19db368db05e4deb6b62c8fa3ae433f58c8ae45f8d959b93ef2361ae505e3d",
-    "core/src/core.cpp": "259db1e060c09227270d793a7d2967b7b6aae136b6460d7e80ad81f1906d3fd2",
-    "core/src/execute.cpp": "eafabc703a9be7460f7b60f7f5184390228548ea576ed61946688a60a82cbab9",
-    "core/src/machine.hpp": "471b754c1a733ac4ed8290cacb9aeaaab806914d0ac206209deb5aa9988f40cb",
-    "core/src/memory.cpp": "e7aacc73378722c21fccb45ffcb827e36b0684d77b423b878e8bab4ac3bf0a5b",
+    "core/include/ngpc_core.h": "42a5645e3e747a37a6f92bf3fa4c8799e8acb5be252408c13cf46fc56b829ed4",
+    "core/src/apu.cpp": "c43aaaf525c5dd51a0070fd2eafeae8027b15f75926f408b0fb266c95cf1738f",
+    "core/src/apu.hpp": "475d2d4f78f63de97a55baa6e4da792c015c6cfd80bc9f8b53436101b76b68a0",
+    "core/src/core.cpp": "1a0a2eaa86661bf3c3c25e55fb943b40b95d432a0f3893b539c56895a224dbe5",
+    "core/src/execute.cpp": "d98613208473ae16a9708eae28fe7710556c0e07b3b8dc5ba95fa96810784c82",
+    "core/src/machine.hpp": "d73cba2bb6822574fcf7047118c1667cb4d2cf7c9f247b79274ad18822c0cfc9",
+    "core/src/memory.cpp": "56d46a9a468b1a83b5dfb03619a2c1299f04b3a59c729ba603a88e5d051499bb",
     "core/src/mem_family.cpp": "a51a8ff2439477466dfaf96f7fdec09130b640126ac91679eb96b9231baf6322",
     "core/src/reg_family.cpp": "42071340629e8895f93f28bfd30d1dafcbd030f96e29aa1c5fe669f318011cc6",
     "core/src/render.cpp": "e80c2728f7012aea1786737a1bd3aaf9e058678fff721e3d0af38ba01e29ba80",
-    "core/src/z80.cpp": "42be4d8fd8297c83c6bbf7baf244b0070893ad63a116c4bc14843c9288554e2b",
-    "core/src/z80.hpp": "10aa56f73afc9af77a2ce04bcd65320696959fe8a34057d03fa7dc5134d13d5c",
-    "firmware/bios_hle.bin": "106903da4fbbbb974ef5cfce0355c51dbc36cc8f91a0443af212479d16ea4a20"
+    "core/src/z80.cpp": "235efd6e98fe7180d86c857c89862b1e46d1e0607f5f9180c0df64ca0c6bba22",
+    "core/src/z80.hpp": "fd1a899b0393daea53deb8d3e12b1ed4540b60d675884f777b3b61426dff555c",
+    "firmware/bios_hle.bin": "2c46dd94ca722caf9a2e50627eef0ab583acc22bd9fc3ac3dd26966ea81a5f5e"
   },
-  "note": "core synced from the working tree 2026-12-16 (silicon DIVS overflow, fast hand-off system page, I/O register readback, RAS.V one line ahead, as measured on console), after commit above"
+  "note": "core synced from the working tree 2026-12-17 evening (ADREG/ADMOD/SC0CR status bits not writable by the bus and SC0BUF reads the receive buffer with no cable, as measured on a console; palette writes free of the VRAM wait; a frame arriving with SC0MOD RXE = 0 is not received; the RTC alarm gated on IIMC I0IE; HLE BIOS FLASHPROTECT and the ALARMSET 0xFF wildcards as the retail BIOS), after commit above"
 }
