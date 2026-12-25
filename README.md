@@ -1,12 +1,12 @@
 # NgpCraft Packager
 
-Version 0.4.0 for Windows x64. Package a Neo Geo Pocket or Neo Geo Pocket Color ROM as a standalone game EXE. The packager embeds its player, the NgpCraft desktop C++ core and the current clean-room HLE BIOS. Exporting and playing need no compiler, Python, network download, external core DLL or external BIOS.
+Version 1.3 for Windows x64. Package a Neo Geo Pocket or Neo Geo Pocket Color ROM as a standalone game EXE. The packager embeds its player, the NgpCraft desktop C++ core and the current clean-room HLE BIOS. Exporting and playing need no compiler, Python, network download, external core DLL or external BIOS.
 
 The interface is in English. Windows file dialogs may follow the system language. No game ROM is included.
 
 ## Create a game EXE
 
-Open `dist/NgpCraftPackager.exe`, choose a ROM (`.ngp`, `.ngc`, `.npc`, `.bin`), a title and optionally an ICO icon. Choose window scale and fullscreen startup, then click **Create EXE**. Distribute the exported EXE.
+Open `dist/NgpCraftPackager-v1.3.exe`, choose a ROM (`.ngp`, `.ngc`, `.npc`, `.bin`), a title and optionally an ICO icon. Choose window scale and fullscreen startup, then click **Create EXE**. Distribute the exported EXE.
 
 **Controls and settings...** sets the initial seven keyboard bindings, volume and scaling. Click a binding and press a key. Duplicate and reserved keys are rejected. Tab moves between fields; Enter can be assigned when a binding field is selected.
 
@@ -46,7 +46,7 @@ Data is stored under `%LOCALAPPDATA%/NgpCraft/Games/<ROM SHA-256>/`:
 
 Renaming or moving an EXE retains its data. Changing ROM bytes creates another identity. Player preferences override embedded defaults; invalid preferences fall back to those defaults.
 
-Version 0.4 uses a new save format. Earlier private `save.sram` files are ignored; no migration is provided. They are not deleted. New saves store the entire presented flash contents of both chips, plus the emulated RTC and validation metadata (at most 4 MiB + 40 bytes). This covers save data outside the final 64 KiB too. It is an in-game save, not an instant save state. The RTC does not advance while the application is closed.
+The save format has not changed since internal version 0.4. Older private `save.sram` files are ignored; no migration is provided. They are not deleted. New saves store the entire presented flash contents of both chips, plus the emulated RTC and validation metadata (at most 4 MiB + 40 bytes). This covers save data outside the final 64 KiB too. It is an in-game save, not an instant save state. The RTC does not advance while the application is closed.
 
 Saves are written every five seconds and on normal exit using temporary-file replacement. Invalid new-format saves are rejected and left intact; move the file aside to start fresh. Forced termination can lose recent changes. Re-export games to embed the new player and firmware.
 
@@ -58,9 +58,9 @@ Use CMake 3.20 or newer and MinGW-w64 with C++17. The helper defaults to `C:/Qt/
 .\build.ps1 -CompilerBin 'C:\tools\mingw64\bin'
 ```
 
-Output: `dist/NgpCraftPackager.exe`. `build/NgpCraftPlayer.exe` is an internal template without a ROM, not a playable game. The template and firmware are embedded at build time. Export injects ROM, configuration, optional credits and icon into a temporary copy, then moves it to the selected destination.
+Output: `dist/NgpCraftPackager.exe` (the released file is the same program with the version in its name). `build/NgpCraftPlayer.exe` is an internal template without a ROM, not a playable game. The template and firmware are embedded at build time. Export injects ROM, configuration, optional credits and icon into a temporary copy, then moves it to the selected destination.
 
-The core snapshot is included in `vendor/core/`, so rebuilding does not require a neighboring checkout. [vendor/source-info.json](vendor/source-info.json) records the desktop revision and exact source/firmware hashes. The HLE hash is checked by CMake. Its matching documentation is [vendor/firmware/README.md](vendor/firmware/README.md).
+The core snapshot is included in `vendor/core/`, so rebuilding does not require a neighboring checkout. [vendor/source-info.json](vendor/source-info.json) records the desktop revision and exact source/firmware hashes. The core was last updated on 2026-12-25, from new measurements made on a real console. The HLE hash is checked by CMake. Its matching documentation is [vendor/firmware/README.md](vendor/firmware/README.md).
 
 `src/native_core.cpp` drives the desktop C API directly for startup, timing, input, video and audio. It uses handoff boot, English console language, color-console mode and desktop silicon timing. The desktop ROM-derived character-RAM compatibility fix is retained. No desktop Python or Qt frontend is bundled.
 
@@ -69,7 +69,7 @@ One deliberate internal coupling exists: saving reads the vendored machine's raw
 ## Command line
 
 ```powershell
-& '.\dist\NgpCraftPackager.exe' --pack 'game.ngc' 'My Game.exe' --title 'My Game' --scale 4 --fullscreen | Out-Null
+& '.\dist\NgpCraftPackager-v1.3.exe' --pack 'game.ngc' 'My Game.exe' --title 'My Game' --scale 4 --fullscreen | Out-Null
 ```
 
 The pipe waits for the GUI executable to exit; check `$LASTEXITCODE`. Optional arguments:
